@@ -71,6 +71,12 @@ public enum ErrorCode {
     CANNOT_MODIFY_YOURSELF(HttpStatus.FORBIDDEN, "Cannot modify your own role or status"),
     CANNOT_MODIFY_OTHER_ADMIN(HttpStatus.FORBIDDEN, "Cannot modify another administrator"),
 
+    INVALID_IMAGE(HttpStatus.BAD_REQUEST, "Image must be a non-empty JPEG, PNG or WebP file, up to 5 MB"),
+    IMAGE_UPLOAD_FAILED(HttpStatus.BAD_GATEWAY, "Unable to upload image"),
+    IMAGE_DELETE_FAILED(HttpStatus.BAD_GATEWAY, "Unable to delete image"),
+    UPLOAD_TOO_LARGE(HttpStatus.valueOf(413), "Upload exceeds the size limit: 5 MB per file, 6 MB per request"),
+    MISSING_REQUEST_PART(HttpStatus.BAD_REQUEST, "A required multipart part is missing"),
+
     INVALID_EMAIL_VERIFICATION_TOKEN(HttpStatus.BAD_REQUEST, "Invalid or expired email verification token");
 
     private final HttpStatus status;

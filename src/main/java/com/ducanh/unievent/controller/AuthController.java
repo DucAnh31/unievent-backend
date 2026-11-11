@@ -13,7 +13,7 @@ import com.ducanh.unievent.dto.response.AuthenticationResponse;
 import com.ducanh.unievent.dto.response.VerifyPasswordResponse;
 import com.ducanh.unievent.security.service.RefreshTokenCookieService;
 import com.ducanh.unievent.service.AuthService;
-import com.ducanh.unievent.service.model.AuthTokenResult;
+import com.ducanh.unievent.common.model.AuthTokenResult;
 
 import lombok.RequiredArgsConstructor;
 

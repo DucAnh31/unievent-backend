@@ -29,4 +29,5 @@ public class EventResponse {
     private String organizerName;
     private Instant createdAt;
     private Instant updatedAt;
+    private String coverImageUrl;
 }

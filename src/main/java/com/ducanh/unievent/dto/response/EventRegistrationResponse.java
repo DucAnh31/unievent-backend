@@ -2,6 +2,7 @@ package com.ducanh.unievent.dto.response;
 
 import java.time.Instant;
 
+import com.ducanh.unievent.common.enums.EventStatus;
 import com.ducanh.unievent.common.enums.RegistrationStatus;
 
 import lombok.AllArgsConstructor;
@@ -27,4 +28,9 @@ public class EventRegistrationResponse {
     private String studentName;
     private String studentCode;
     private Long userId;
+
+    private Instant eventStartTime;
+    private Instant eventEndTime;
+    private String eventLocation;
+    private EventStatus eventStatus;
 }

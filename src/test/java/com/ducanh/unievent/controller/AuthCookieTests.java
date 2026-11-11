@@ -26,7 +26,7 @@ import com.ducanh.unievent.exception.ErrorCode;
 import com.ducanh.unievent.exception.GlobalExceptionHandler;
 import com.ducanh.unievent.security.service.RefreshTokenCookieService;
 import com.ducanh.unievent.service.AuthService;
-import com.ducanh.unievent.service.model.AuthTokenResult;
+import com.ducanh.unievent.common.model.AuthTokenResult;
 
 @ExtendWith(MockitoExtension.class)
 class AuthCookieTests {

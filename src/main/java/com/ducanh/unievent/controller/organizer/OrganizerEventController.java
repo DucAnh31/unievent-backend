@@ -17,6 +17,7 @@ import com.ducanh.unievent.service.EventRegistrationService;
 import com.ducanh.unievent.service.EventService;
 
 import lombok.RequiredArgsConstructor;
+import org.springframework.web.multipart.MultipartFile;
 
 @RequestMapping("/api/v1/organizer/events")
 @Controller
@@ -116,5 +117,19 @@ public class OrganizerEventController {
     public ResponseEntity<ApiResponse<EventStatisticsResponse>> getEventStatistics(@PathVariable Long eventId) {
         return ResponseEntity.status(HttpStatus.OK)
                 .body(ApiResponse.success(eventService.getMyEventStatistics(eventId)));
+    }
+
+    @PostMapping("/{eventId}/cover")
+    public ResponseEntity<ApiResponse<EventResponse>> uploadCover(
+            @PathVariable Long eventId, @RequestParam("file") MultipartFile file) {
+        return ResponseEntity.status(HttpStatus.OK)
+                .body(ApiResponse.success(eventService.uploadCover(eventId, file)));
+    }
+
+    @DeleteMapping("/{eventId}/cover")
+    public ResponseEntity<ApiResponse<EventResponse>> deleteCover(@PathVariable Long eventId) {
+
+        return ResponseEntity.status(HttpStatus.OK)
+                .body(ApiResponse.success(eventService.deleteCover(eventId)));
     }
 }

@@ -6,6 +6,7 @@ import java.time.Instant;
 import java.util.UUID;
 import java.util.concurrent.TimeUnit;
 
+import com.ducanh.unievent.common.service.EmailService;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
@@ -29,7 +30,7 @@ import com.ducanh.unievent.security.custom.CustomUserDetails;
 import com.ducanh.unievent.security.custom.CustomUserDetailsService;
 import com.ducanh.unievent.security.jwt.JwtService;
 import com.ducanh.unievent.security.service.RefreshTokenService;
-import com.ducanh.unievent.service.model.AuthTokenResult;
+import com.ducanh.unievent.common.model.AuthTokenResult;
 
 import lombok.RequiredArgsConstructor;
 

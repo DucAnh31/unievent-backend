@@ -26,6 +26,10 @@ spring:
           auth: true
           starttls:
             enable: true
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 6MB
 jwt:
   secret-key: ${JWT_SECRET_KEY}
   valid-duration: 900000 # ms - 15 mins
@@ -37,3 +41,7 @@ app:
     cookie:
       secure: ${AUTH_COOKIE_SECURE}
       same-site: Lax
+cloudinary:
+  cloud-name: ${CLOUDINARY_CLOUD_NAME}
+  api-key: ${CLOUDINARY_API_KEY}
+  api-secret: ${CLOUDINARY_API_SECRET}

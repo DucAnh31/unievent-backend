@@ -18,6 +18,8 @@ import com.ducanh.unievent.common.ApiResponse;
 import com.ducanh.unievent.common.ErrorDetail;
 
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.web.multipart.MaxUploadSizeExceededException;
+import org.springframework.web.multipart.support.MissingServletRequestPartException;
 
 @RestControllerAdvice
 @Slf4j
@@ -83,6 +85,26 @@ public class GlobalExceptionHandler {
                 .body(ApiResponse.error(
                         ErrorCode.ACCOUNT_DISABLED.getDefaultMessage(),
                         ErrorDetail.of(ErrorCode.ACCOUNT_DISABLED.name())));
+    }
+
+    @ExceptionHandler(MaxUploadSizeExceededException.class)
+    public ResponseEntity<ApiResponse<Void>> handleUploadTooLarge(
+            MaxUploadSizeExceededException exception) {
+
+        return ResponseEntity.status(ErrorCode.UPLOAD_TOO_LARGE.getStatus())
+                .body(ApiResponse.error(ErrorCode.UPLOAD_TOO_LARGE.getDefaultMessage(),
+                        ErrorDetail.of(ErrorCode.UPLOAD_TOO_LARGE.name())));
+    }
+
+    @ExceptionHandler(MissingServletRequestPartException.class)
+    public ResponseEntity<ApiResponse<Void>> handleMissingRequestPart(
+            MissingServletRequestPartException exception) {
+
+
+
+        return ResponseEntity.status(ErrorCode.MISSING_REQUEST_PART.getStatus())
+                .body(ApiResponse.error(ErrorCode.MISSING_REQUEST_PART.getDefaultMessage(),
+                        ErrorDetail.of(ErrorCode.MISSING_REQUEST_PART.name())));
     }
 
     private ErrorDetail.FieldError toFieldError(FieldError fe) {

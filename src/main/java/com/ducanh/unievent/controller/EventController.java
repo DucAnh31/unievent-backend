@@ -1,5 +1,6 @@
 package com.ducanh.unievent.controller;
 
+import com.ducanh.unievent.dto.response.EventDetailResponse;
 import jakarta.validation.Valid;
 
 import org.springframework.http.HttpStatus;
@@ -22,8 +23,9 @@ public class EventController {
     private final EventService eventService;
 
     @GetMapping("/{eventId}")
-    public ResponseEntity<ApiResponse<EventResponse>> getPublicEvent(@PathVariable Long eventId) {
-        return ResponseEntity.status(HttpStatus.OK).body(ApiResponse.success(eventService.getPublicEvent(eventId)));
+    public ResponseEntity<ApiResponse<EventDetailResponse>> getPublicEvent(@PathVariable Long eventId) {
+        return ResponseEntity.status(HttpStatus.OK)
+                .body(ApiResponse.success(eventService.getPublicEvent(eventId)));
     }
 
     @GetMapping()

@@ -99,6 +99,8 @@ All endpoints start with `/api/v1`. Protected endpoints require `Authorization: 
 | `GET` | `/users/me` | View the current user's profile |
 | `PATCH` | `/users/me` | Update the current user's profile |
 | `PATCH` | `/users/me/password` | Change the current user's password |
+| `POST` | `/users/me/avatar` | Upload or replace the current user's avatar |
+| `DELETE` | `/users/me/avatar` | Remove the current user's avatar |
 
 ### Student
 
@@ -106,6 +108,7 @@ All endpoints start with `/api/v1`. Protected endpoints require `Authorization: 
 | --- | --- | --- |
 | `POST` | `/student/events/{eventId}/registrations` | Register for an event |
 | `DELETE` | `/student/events/{eventId}/registrations` | Cancel an event registration |
+| `GET` | `/student/events/{eventId}/registrations` | Get the current student's registration for an event |
 | `GET` | `/student/registrations` | List the current student's registrations |
 | `GET` | `/student/registrations/{registrationId}` | View a registration |
 | `GET` | `/student/registrations/{registrationId}/check-in-code` | Retrieve the check-in code |
@@ -120,6 +123,8 @@ All endpoints start with `/api/v1`. Protected endpoints require `Authorization: 
 | `GET` | `/organizer/events/{eventId}` | View an owned event |
 | `PATCH` | `/organizer/events/{eventId}` | Update an owned event |
 | `DELETE` | `/organizer/events/{eventId}` | Delete an eligible draft event |
+| `POST` | `/organizer/events/{eventId}/cover` | Upload or replace the cover image of an owned draft event |
+| `DELETE` | `/organizer/events/{eventId}/cover` | Remove the cover image of an owned draft event |
 | `POST` | `/organizer/events/{eventId}/submit-for-approval` | Submit an event for administrator approval |
 | `POST` | `/organizer/events/{eventId}/close-registration` | Close registration |
 | `POST` | `/organizer/events/{eventId}/cancel` | Cancel an event |

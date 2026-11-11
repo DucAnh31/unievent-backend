@@ -20,4 +20,6 @@ public class UserResponse {
     private String studentCode;
     private UserRole role;
     private UserStatus status;
+    private String avatarUrl;
+
 }

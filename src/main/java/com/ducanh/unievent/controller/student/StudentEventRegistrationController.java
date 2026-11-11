@@ -35,6 +35,13 @@ public class StudentEventRegistrationController {
         return ResponseEntity.status(HttpStatus.OK).body(ApiResponse.success(null));
     }
 
+    @GetMapping("/events/{eventId}/registrations")
+    public ResponseEntity<ApiResponse<EventRegistrationResponse>> getMyRegistrationByEvent(@PathVariable Long eventId)
+    {
+        return ResponseEntity.status(HttpStatus.OK)
+                .body(ApiResponse.success(registrationEventService.getMyRegistrationByEvent(eventId)));
+    }
+
     @GetMapping("registrations/{registrationId}")
     public ResponseEntity<ApiResponse<EventRegistrationResponse>> getMyRegistration(@PathVariable Long registrationId) {
         return ResponseEntity.status(HttpStatus.OK)
@@ -64,4 +71,5 @@ public class StudentEventRegistrationController {
         return ResponseEntity.status(HttpStatus.OK)
                 .body(ApiResponse.success(checkInService.getMyCheckInStatus(registrationId)));
     }
+
 }

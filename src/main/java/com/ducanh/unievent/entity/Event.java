@@ -66,4 +66,10 @@ public class Event {
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "organizer_id", nullable = false)
     private User organizer;
+
+    @Column(name = "cover_image_url", length = 2048)
+    private String coverImageUrl;
+
+    @Column(name = "cover_image_key", length = 512)
+    private String coverImageKey;
 }
