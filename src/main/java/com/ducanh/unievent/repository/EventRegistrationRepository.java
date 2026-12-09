@@ -22,7 +22,7 @@ public interface EventRegistrationRepository
 
     public Optional<Registration> findByIdAndUser_Id(Long registrationId, Long userId);
 
-    public Long countByEvent_idAndStatus(Long eventId, RegistrationStatus status);
+    public Integer countByEvent_idAndStatus(Long eventId, RegistrationStatus status);
 
     @EntityGraph(attributePaths = {"user", "event"})
     public Page<Registration> findAllByUser_Id(Long userId, Pageable pageable);

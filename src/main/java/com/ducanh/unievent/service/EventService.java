@@ -3,6 +3,11 @@ package com.ducanh.unievent.service;
 import java.time.Instant;
 import java.util.*;
 
+import com.ducanh.unievent.common.model.ImageUploadResult;
+import com.ducanh.unievent.common.service.CloudinaryService;
+import com.ducanh.unievent.dto.response.EventDetailResponse;
+import com.ducanh.unievent.mapper.EventRegistrationMapper;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.domain.Specification;
@@ -28,9 +33,12 @@ import com.ducanh.unievent.security.SecurityHelper;
 import com.ducanh.unievent.specification.EventSpecification;
 
 import lombok.RequiredArgsConstructor;
+import org.springframework.transaction.support.TransactionTemplate;
+import org.springframework.web.multipart.MultipartFile;
 
 @Service
 @RequiredArgsConstructor
+@Slf4j
 public class EventService {
     private final EventMapper eventMapper;
     private final EventRepository eventRepository;
@@ -38,6 +46,8 @@ public class EventService {
     private final SecurityHelper securityHelper;
     private final CheckInRepository checkInRepository;
     private final EventRegistrationRepository eventRegistrationRepository;
+    private final CloudinaryService cloudinaryService;
+
 
     private final Set<String> ALLOWED_EVENTS_SORT_FIELDS =
             Set.of("title", "startTime", "registrationDeadline", "createdAt");
@@ -104,7 +114,7 @@ public class EventService {
         return eventMapper.toEventResponse(eventRepository.save(event));
     }
 
-    @Transactional
+
     public void deleteMyEvent(Long eventId) {
         User organizer = securityHelper.getCurrentUser();
         Event event = eventRepository
@@ -113,7 +123,21 @@ public class EventService {
 
         if (event.getStatus() != EventStatus.DRAFT) throw new ApiException(ErrorCode.EVENT_CANNOT_BE_DELETED);
 
+        String imageKey = event.getCoverImageKey();
+
         eventRepository.delete(event);
+
+        if (imageKey != null && !imageKey.isBlank()) {
+            try {
+                cloudinaryService.deleteImage(imageKey);
+            } catch (RuntimeException exception) {
+                log.error(
+                        "Event deleted but cover cleanup failed, eventId={}, publicId={}",
+                        eventId,
+                        imageKey,
+                        exception);
+            }
+        }
     }
 
     @Transactional
@@ -170,11 +194,15 @@ public class EventService {
         return eventMapper.toEventResponse(eventRepository.save(event));
     }
 
-    public EventResponse getPublicEvent(Long eventId) {
+    public EventDetailResponse getPublicEvent(Long eventId) {
         Event event = eventRepository.findById(eventId).orElseThrow(() -> new ApiException(ErrorCode.EVENT_NOT_FOUND));
         if (event.getStatus() == EventStatus.DRAFT || event.getStatus() == EventStatus.PENDING_APPROVAL)
             throw new ApiException(ErrorCode.EVENT_NOT_FOUND);
-        return eventMapper.toEventResponse(event);
+
+        EventDetailResponse eventDetailResponse = eventMapper.toEventDetailResponse(event);
+        eventDetailResponse.setRegisteredCount(eventRegistrationRepository.countByEvent_idAndStatus(eventId, RegistrationStatus.REGISTERED));
+
+        return eventDetailResponse;
     }
 
     public EventResponse getAdminEvent(Long eventId) {
@@ -260,5 +288,75 @@ public class EventService {
         event.setStatus(EventStatus.DRAFT);
 
         return eventMapper.toEventResponse(eventRepository.save(event));
+    }
+
+    public EventResponse uploadCover(Long eventId, MultipartFile file) {
+        Long organizerId = securityHelper.getCurrentUser().getId();
+
+        Event event = eventRepository.findByIdAndOrganizerId(eventId, organizerId)
+                .orElseThrow(() -> new ApiException(ErrorCode.EVENT_NOT_FOUND));
+
+        if (event.getStatus() != EventStatus.DRAFT) {
+            throw new ApiException(ErrorCode.EVENT_CANNOT_BE_UPDATED);
+        }
+
+        ImageUploadResult image = cloudinaryService.uploadEventCover(file);
+
+        String previousImageKey;
+
+        previousImageKey = event.getCoverImageKey();
+
+        event.setCoverImageUrl(image.getUrl());
+        event.setCoverImageKey(image.getPublicId());
+
+        EventResponse response = eventMapper.toEventResponse(eventRepository.save(event));
+
+        if (previousImageKey != null && !previousImageKey.isBlank()) {
+            try {
+                cloudinaryService.deleteImage(previousImageKey);
+            } catch (RuntimeException exception) {
+                log.error(
+                        "Failed to delete previous cover, eventId={}, publicId={}",
+                        eventId,
+                        previousImageKey,
+                        exception);
+            }
+        }
+        return response;
+    }
+
+    public EventResponse deleteCover(Long eventId) {
+        Long organizerId = securityHelper.getCurrentUser().getId();
+
+        Event event = eventRepository
+                .findByIdAndOrganizerId(eventId, organizerId)
+                .orElseThrow(() ->
+                        new ApiException(ErrorCode.EVENT_NOT_FOUND));
+
+        if (event.getStatus() != EventStatus.DRAFT) {
+            throw new ApiException(ErrorCode.EVENT_CANNOT_BE_UPDATED);
+        }
+
+        String previousImageKey = event.getCoverImageKey();
+
+        event.setCoverImageUrl(null);
+        event.setCoverImageKey(null);
+
+        Event savedEvent = eventRepository.save(event);
+        EventResponse response = eventMapper.toEventResponse(savedEvent);
+
+        if (previousImageKey != null && !previousImageKey.isBlank()) {
+            try {
+                cloudinaryService.deleteImage(previousImageKey);
+            } catch (RuntimeException exception) {
+                log.error(
+                        "Failed to delete event cover, eventId={}, publicId={}",
+                        eventId,
+                        previousImageKey,
+                        exception);
+            }
+        }
+
+        return response;
     }
 }

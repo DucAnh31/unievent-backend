@@ -4,6 +4,8 @@ import java.time.Instant;
 import java.util.Set;
 import java.util.UUID;
 
+import com.ducanh.unievent.common.model.ImageUploadResult;
+import com.ducanh.unievent.dto.response.EventResponse;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.domain.Specification;
@@ -30,6 +32,8 @@ import com.ducanh.unievent.security.SecurityHelper;
 import com.ducanh.unievent.specification.RegistrationSpecification;
 
 import lombok.RequiredArgsConstructor;
+import org.springframework.transaction.support.TransactionTemplate;
+import org.springframework.web.multipart.MultipartFile;
 
 @Service
 @RequiredArgsConstructor
@@ -61,7 +65,7 @@ public class EventRegistrationService {
         if (exist != null && exist.getStatus() == RegistrationStatus.REGISTERED)
             throw new ApiException(ErrorCode.REGISTRATION_ALREADY_REGISTERED);
 
-        Long registeredCount =
+        Integer registeredCount =
                 eventRegistrationRepository.countByEvent_idAndStatus(eventId, RegistrationStatus.REGISTERED);
 
         if (registeredCount >= event.getMaxParticipants()) throw new ApiException(ErrorCode.EVENT_FULL);
@@ -191,4 +195,19 @@ public class EventRegistrationService {
         registration.setStatus(RegistrationStatus.CANCELLED);
         registration.setCancelledAt(Instant.now());
     }
+    public EventRegistrationResponse getMyRegistrationByEvent(Long eventId)
+    {
+        User user = securityHelper.getCurrentUser();
+
+        if(!eventRepository.existsById(eventId))
+            throw new ApiException(ErrorCode.EVENT_NOT_FOUND);
+
+        Registration registration = eventRegistrationRepository.findByUser_IdAndEvent_Id(user.getId(), eventId)
+                .orElse(null);
+
+        return registration != null ?
+                eventRegistrationMapper.toRegistrationEventResponse(registration) : null;
+    }
+
+
 }

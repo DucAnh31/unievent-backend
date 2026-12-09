@@ -1,4 +1,4 @@
-package com.ducanh.unievent.service.model;
+package com.ducanh.unievent.common.model;
 
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -9,7 +9,7 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
-public class AuthTokenResult {
-    private String accessToken;
-    private String refreshToken;
+public class ImageUploadResult {
+    private String url;
+    private String publicId;
 }

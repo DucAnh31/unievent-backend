@@ -12,6 +12,6 @@ import lombok.NoArgsConstructor;
 public class EventStatisticsResponse {
     private Long eventId;
     private Integer maxParticipants;
-    private Long registeredCount;
-    private Long checkedInCount;
+    private Integer registeredCount;
+    private Integer checkedInCount;
 }

@@ -2,6 +2,7 @@ package com.ducanh.unievent.mapper;
 
 import java.util.List;
 
+import com.ducanh.unievent.dto.response.EventDetailResponse;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 import org.mapstruct.MappingTarget;
@@ -20,6 +21,12 @@ public interface EventMapper {
     @Mapping(target = "organizerId", source = "organizer.id")
     @Mapping(target = "organizerName", source = "organizer.fullName")
     public EventResponse toEventResponse(Event event);
+
+    @Mapping(target = "categoryId", source = "category.id")
+    @Mapping(target = "categoryName", source = "category.name")
+    @Mapping(target = "organizerId", source = "organizer.id")
+    @Mapping(target = "organizerName", source = "organizer.fullName")
+    EventDetailResponse toEventDetailResponse(Event event);
 
     public List<EventResponse> toListEventResponse(List<Event> events);
 

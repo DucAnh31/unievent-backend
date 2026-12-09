@@ -13,6 +13,7 @@ import com.ducanh.unievent.dto.response.UserResponse;
 import com.ducanh.unievent.service.UserService;
 
 import lombok.RequiredArgsConstructor;
+import org.springframework.web.multipart.MultipartFile;
 
 @RestController
 @RequestMapping("/api/v1/users")
@@ -34,5 +35,18 @@ public class UserController {
     public ResponseEntity<ApiResponse<Void>> changeMyPassword(@Valid @RequestBody ChangePasswordRequest request) {
         userService.changePassword(request);
         return ResponseEntity.status(HttpStatus.OK).body(ApiResponse.success(null));
+    }
+
+    @PostMapping("/me/avatar")
+    public ResponseEntity<ApiResponse<UserResponse>> uploadAvatar(
+            @RequestParam("file") MultipartFile file) {
+
+        return ResponseEntity.status(HttpStatus.OK)
+                .body(ApiResponse.success(userService.uploadAvatar(file)));
+    }
+    @DeleteMapping("/me/avatar")
+    public ResponseEntity<ApiResponse<UserResponse>> deleteAvatar() {
+        return ResponseEntity.status(HttpStatus.OK)
+                .body(ApiResponse.success(userService.deleteAvatar()));
     }
 }

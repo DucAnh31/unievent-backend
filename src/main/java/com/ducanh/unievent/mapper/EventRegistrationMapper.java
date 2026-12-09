@@ -16,6 +16,10 @@ public interface EventRegistrationMapper {
     @Mapping(target = "studentCode", source = "user.studentCode")
     @Mapping(target = "studentName", source = "user.fullName")
     @Mapping(target = "eventTitle", source = "event.title")
+    @Mapping(target = "eventStartTime", source = "event.startTime")
+    @Mapping(target = "eventEndTime", source = "event.endTime")
+    @Mapping(target = "eventLocation", source = "event.location")
+    @Mapping(target = "eventStatus", source = "event.status")
     public EventRegistrationResponse toRegistrationEventResponse(Registration registration);
 
     public List<EventRegistrationResponse> toListEventRegistrationResponse(List<Registration> registrations);
